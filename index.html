@@ -11,7 +11,98 @@
   <!-- PDF.js para renderizar PDFs como visualización pura -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
-<body class="bg-gray-50 text-slate-700 min-h-screen flex flex-col font-sans antialiased selection:bg-rose-100 selection:text-rose-800">
+<body class="bg-gray-50 text-slate-700 min-h-screen flex flex-col font-sans antialiased selection:bg-rose-100 selection:text-rose-800 overflow-hidden">
+
+  <!-- Modal Obligatorio de Registro Previo -->
+  <div
+    id="registro-modal"
+    class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4"
+  >
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-gray-200 p-5 sm:p-6">
+      <div class="flex items-center gap-3 mb-4 pb-3 border-b border-gray-100">
+        <img src="CES%20(1).png" alt="SSC Tlaxcala" class="h-10 w-auto object-contain shrink-0">
+        <div>
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-rose-600">Control de Acceso</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">Registro de Visitante</h2>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-500 mb-4 leading-relaxed">
+        Ingresa tus datos para habilitar la visualización de los trípticos informativos.
+      </p>
+
+      <form id="form-registro-ssc" class="space-y-4">
+        <div>
+          <label for="reg-nombre" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+            Nombre completo
+          </label>
+          <input
+            type="text"
+            id="reg-nombre"
+            name="nombre"
+            required
+            placeholder="Ej. Ana López"
+            class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-slate-800"
+          >
+        </div>
+
+        <div>
+          <label for="reg-edad" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+            Edad
+          </label>
+          <input
+            type="number"
+            id="reg-edad"
+            name="edad"
+            min="1"
+            max="120"
+            required
+            placeholder="Ej. 22"
+            class="w-full rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-slate-800"
+          >
+        </div>
+
+        <div>
+          <label for="reg-genero" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+            Género
+          </label>
+          <select
+            id="reg-genero"
+            name="genero"
+            required
+            class="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-slate-800"
+          >
+            <option value="">Selecciona una opción</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="No binario">No binario</option>
+            <option value="Prefiero no decir">Prefiero no decir</option>
+          </select>
+        </div>
+
+        <p id="reg-error" class="hidden text-xs sm:text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></p>
+
+        <button
+          type="submit"
+          id="reg-submit"
+          class="w-full bg-slate-800 hover:bg-slate-900 active:scale-[0.99] disabled:opacity-60 text-white py-2.5 sm:py-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          <span>Continuar a los Trípticos</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contador de Visitantes Registrados -->
+  <div
+    id="badge-contador"
+    class="hidden fixed bottom-4 right-4 z-40 bg-slate-900/95 text-white text-xs font-medium px-3.5 py-2 rounded-full shadow-lg border border-slate-700 flex items-center gap-2"
+  >
+    <i class="fa-solid fa-users text-rose-400"></i>
+    <span>Visitantes registrados:</span>
+    <span id="valor-contador" class="font-bold text-white">0</span>
+  </div>
 
   <!-- Header / Navbar Oficial (Fondo Blanco Sticky) -->
   <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
@@ -345,6 +436,79 @@
       renderCardPreview('TRIPTICO_GENERO_CIBERNETICA.pdf', 'preview-2');
       renderCardPreview('TRIPTICO_PREVENCION_DELITO.pdf', 'preview-3');
     });
+
+    // Registro previo hacia el backend en Render + MongoDB Atlas
+    (function () {
+      const ENDPOINT_ACCESO = "https://backend-portal-ssc.onrender.com/api/acceso";
+      const modalRegistro = document.getElementById("registro-modal");
+      const formRegistro = document.getElementById("form-registro-ssc");
+      const errorRegistro = document.getElementById("reg-error");
+      const btnRegistro = document.getElementById("reg-submit");
+      const badgeContador = document.getElementById("badge-contador");
+      const valorContador = document.getElementById("valor-contador");
+
+      function obtenerDispositivo() {
+        const ua = navigator.userAgent || "Desconocido";
+        const esMovil = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+        const tipo = esMovil ? "Móvil/Tablet" : "Escritorio";
+        const plataforma = navigator.platform || "Plataforma desconocida";
+        return `${tipo} | ${plataforma} | ${ua}`;
+      }
+
+      function habilitarPortal(totalAccesos) {
+        modalRegistro.classList.add("hidden");
+        document.body.classList.remove("overflow-hidden");
+        if (typeof totalAccesos === "number") {
+          valorContador.textContent = totalAccesos;
+          badgeContador.classList.remove("hidden");
+        }
+      }
+
+      formRegistro.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        errorRegistro.classList.add("hidden");
+        errorRegistro.textContent = "";
+
+        const nombre = document.getElementById("reg-nombre").value.trim();
+        const edad = Number(document.getElementById("reg-edad").value);
+        const genero = document.getElementById("reg-genero").value;
+
+        if (!nombre || !Number.isFinite(edad) || edad < 1 || edad > 120 || !genero) {
+          errorRegistro.textContent = "Completa nombre, edad válida y género.";
+          errorRegistro.classList.remove("hidden");
+          return;
+        }
+
+        btnRegistro.disabled = true;
+        btnRegistro.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Verificando registro...</span>';
+
+        try {
+          const resp = await fetch(ENDPOINT_ACCESO, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nombre,
+              edad,
+              genero,
+              dispositivo: obtenerDispositivo()
+            })
+          });
+
+          const data = await resp.json();
+
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.mensaje || "No se pudo completar el registro.");
+          }
+
+          habilitarPortal(data.totalAccesos);
+        } catch (err) {
+          errorRegistro.textContent = err.message || "No se pudo conectar con el servidor. Intenta de nuevo.";
+          errorRegistro.classList.remove("hidden");
+          btnRegistro.disabled = false;
+          btnRegistro.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i><span>Continuar a los Trípticos</span>';
+        }
+      });
+    })();
   </script>
 </body>
 </html>
