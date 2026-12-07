@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Portal de Prevención y Seguridad - Policía Cibernética Tlaxcala</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome para Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- PDF.js para renderizar PDFs como visualización pura -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body class="bg-gray-50 text-slate-700 min-h-screen flex flex-col font-sans antialiased selection:bg-rose-100 selection:text-rose-800">
+
+  <!-- Header / Navbar Oficial (Fondo Blanco Sticky) -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex justify-between items-center gap-3">
+      <!-- Logo SSC Izquierda -->
+      <div class="flex items-center shrink-0">
+        <img src="CES%20(1).png" alt="SSC Tlaxcala" class="h-9 sm:h-12 md:h-14 w-auto object-contain">
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section (Fondo Blanco Limpio) -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 lg:py-12">
+    <section class="text-center py-4 sm:py-6 mb-6 sm:mb-10">
+      <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-800 mb-3 sm:mb-4 tracking-tight leading-tight">
+        Trípticos Informativos Oficiales
+      </h2>
+      <p class="text-slate-500 max-w-2xl lg:max-w-3xl mx-auto text-sm sm:text-base lg:text-lg leading-relaxed px-1">
+        Consulta las guías visuales de seguridad digital, prevención del delito y violencia de género del Estado de Tlaxcala.
+      </p>
+    </section>
+
+    <!-- Sección de los 3 Trípticos -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7 lg:gap-8">
+      
+      <!-- Card Tríptico 1 -->
+      <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition duration-300">
+        <div>
+          <div
+            class="relative bg-slate-100 h-52 sm:h-60 lg:h-64 overflow-hidden group cursor-pointer flex items-center justify-center p-2"
+            onclick="openPdfViewer('POLICIA_CIBERNETICA.pdf', 'Tríptico - Policía Cibernética')"
+          >
+            <canvas id="preview-1" class="max-w-full max-h-full object-contain"></canvas>
+            <div class="absolute inset-0 bg-slate-900/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="bg-rose-600 text-white text-xs sm:text-sm px-3.5 py-1.5 rounded-full font-medium shadow-md">
+                <i class="fa-solid fa-eye mr-1.5"></i> Visualizar Tríptico
+              </span>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-laptop-code text-rose-600 shrink-0"></i>
+              <span>Policía Cibernética</span>
+            </h3>
+            <p class="text-slate-500 text-xs sm:text-sm leading-relaxed">
+              Recomendaciones para redes sociales, protección en Facebook, ciberbullying, grooming y prevención de violencia digital.
+            </p>
+          </div>
+        </div>
+        <div class="p-4 sm:p-6 pt-0">
+          <button
+            type="button"
+            onclick="openPdfViewer('POLICIA_CIBERNETICA.pdf', 'Tríptico - Policía Cibernética')"
+            class="w-full bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white py-2.5 sm:py-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-eye"></i>
+            <span>Ver Tríptico</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card Tríptico 2 -->
+      <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition duration-300">
+        <div>
+          <div
+            class="relative bg-slate-100 h-52 sm:h-60 lg:h-64 overflow-hidden group cursor-pointer flex items-center justify-center p-2"
+            onclick="openPdfViewer('TRIPTICO_GENERO_CIBERNETICA.pdf', 'Tríptico - Género y Prevención')"
+          >
+            <canvas id="preview-2" class="max-w-full max-h-full object-contain"></canvas>
+            <div class="absolute inset-0 bg-slate-900/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="bg-rose-600 text-white text-xs sm:text-sm px-3.5 py-1.5 rounded-full font-medium shadow-md">
+                <i class="fa-solid fa-eye mr-1.5"></i> Visualizar Tríptico
+              </span>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-hand-holding-hand text-purple-600 shrink-0"></i>
+              <span>Género y Prevención</span>
+            </h3>
+            <p class="text-slate-500 text-xs sm:text-sm leading-relaxed">
+              Información sobre Policía de Género, círculo de la violencia, violentómetro y medidas preventivas para el hogar.
+            </p>
+          </div>
+        </div>
+        <div class="p-4 sm:p-6 pt-0">
+          <button
+            type="button"
+            onclick="openPdfViewer('TRIPTICO_GENERO_CIBERNETICA.pdf', 'Tríptico - Género y Prevención')"
+            class="w-full bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white py-2.5 sm:py-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-eye"></i>
+            <span>Ver Tríptico</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card Tríptico 3 -->
+      <article class="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition duration-300 md:col-span-2 lg:col-span-1">
+        <div>
+          <div
+            class="relative bg-slate-100 h-52 sm:h-60 lg:h-64 overflow-hidden group cursor-pointer flex items-center justify-center p-2"
+            onclick="openPdfViewer('TRIPTICO_PREVENCION_DELITO.pdf', 'Tríptico - Prevención del Delito')"
+          >
+            <canvas id="preview-3" class="max-w-full max-h-full object-contain"></canvas>
+            <div class="absolute inset-0 bg-slate-900/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="bg-rose-600 text-white text-xs sm:text-sm px-3.5 py-1.5 rounded-full font-medium shadow-md">
+                <i class="fa-solid fa-eye mr-1.5"></i> Visualizar Tríptico
+              </span>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-blue-600 shrink-0"></i>
+              <span>Prevención del Delito</span>
+            </h3>
+            <p class="text-slate-500 text-xs sm:text-sm leading-relaxed">
+              Prevención de adicciones, uso seguro de cajeros automáticos, alerta ante fraudes comerciales y compraventa de autos.
+            </p>
+          </div>
+        </div>
+        <div class="p-4 sm:p-6 pt-0">
+          <button
+            type="button"
+            onclick="openPdfViewer('TRIPTICO_PREVENCION_DELITO.pdf', 'Tríptico - Prevención del Delito')"
+            class="w-full bg-slate-800 hover:bg-slate-900 active:scale-[0.99] text-white py-2.5 sm:py-3 rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-eye"></i>
+            <span>Ver Tríptico</span>
+          </button>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Modal de Visualización Pura (Renderiza páginas como canvas sin descarga) -->
+  <div
+    id="pdf-modal"
+    class="fixed inset-0 bg-slate-900/85 backdrop-blur-sm z-50 hidden flex flex-col items-center justify-center p-2 sm:p-4 lg:p-6"
+    onclick="handleBackdropClick(event)"
+  >
+    <div class="w-full max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[92vh] sm:h-[90vh]">
+      
+      <!-- Barra superior del modal escalable -->
+      <div class="px-3 sm:px-5 py-3 sm:py-4 border-b border-gray-200 flex flex-wrap justify-between items-center gap-2 bg-gray-50">
+        <h4 id="modal-title" class="font-bold text-slate-800 text-sm sm:text-lg truncate max-w-[60vw] sm:max-w-none">
+          Visualizador de Tríptico
+        </h4>
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onclick="changeZoom(-0.25)"
+            title="Alejar"
+            class="px-2.5 py-1.5 rounded-lg bg-gray-200 hover:bg-gray-300 text-slate-700 text-xs sm:text-sm font-semibold transition"
+          >
+            <i class="fa-solid fa-magnifying-glass-minus"></i>
+          </button>
+          <span id="zoom-label" class="text-xs font-semibold text-slate-600 min-w-[3rem] text-center">100%</span>
+          <button
+            type="button"
+            onclick="changeZoom(0.25)"
+            title="Acercar"
+            class="px-2.5 py-1.5 rounded-lg bg-gray-200 hover:bg-gray-300 text-slate-700 text-xs sm:text-sm font-semibold transition"
+          >
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+          </button>
+          <button
+            type="button"
+            onclick="closePdfViewer()"
+            title="Cerrar"
+            class="ml-1 sm:ml-2 px-2 py-1 text-slate-500 hover:text-rose-600 text-xl sm:text-2xl transition"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenedor donde se dibujan las páginas del tríptico -->
+      <div
+        id="modal-pages-container"
+        class="flex-grow overflow-auto p-3 sm:p-6 bg-slate-200 flex flex-col items-center gap-4 sm:gap-6 select-none"
+        style="-webkit-overflow-scrolling: touch;"
+        oncontextmenu="return false;"
+      >
+        <p class="text-slate-600 text-sm py-8">Cargando tríptico...</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Pie de Página Estilo Oficial -->
+  <footer class="bg-white border-t border-gray-200 mt-10 sm:mt-12 pt-6 sm:pt-8 text-sm text-slate-600">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex justify-between items-center pb-6 sm:pb-8">
+      <div>
+        <img src="Aqu%C3%AD%20Est%C3%A1_%209.png" alt="Aquí Está Tlaxcala" class="h-12 sm:h-16 w-auto object-contain">
+      </div>
+    </div>
+
+    <!-- Barra Inferior Oficial Morada/Guinda -->
+    <div class="bg-[#4c2882] text-white text-center py-3 px-4 text-xs font-medium">
+      © 2026 Secretaría de Seguridad Ciudadana.
+    </div>
+  </footer>
+
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    let currentPdfDoc = null;
+    let baseZoom = 1.25;
+    let currentZoom = 1.25;
+
+    function getResponsiveInitialZoom() {
+      const width = window.innerWidth;
+      if (width < 640) return 0.65;
+      if (width < 1024) return 1.0;
+      return 1.25;
+    }
+
+    async function renderCardPreview(pdfUrl, canvasId) {
+      try {
+        const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+        const page = await pdf.getPage(1);
+        const canvas = document.getElementById(canvasId);
+        const context = canvas.getContext('2d');
+
+        const baseViewport = page.getViewport({ scale: 1 });
+        const container = canvas.parentElement;
+        const availW = Math.max(120, container.clientWidth - 16);
+        const availH = Math.max(120, container.clientHeight - 16);
+        const scale = Math.min(availW / baseViewport.width, availH / baseViewport.height);
+        const viewport = page.getViewport({ scale });
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        await page.render({ canvasContext: context, viewport }).promise;
+      } catch (err) {
+        console.error('Error cargando vista previa de ' + pdfUrl, err);
+      }
+    }
+
+    async function renderModalPages() {
+      const container = document.getElementById('modal-pages-container');
+      if (!currentPdfDoc) return;
+
+      container.innerHTML = '';
+      const zoomPercent = Math.round((currentZoom / baseZoom) * 100);
+      document.getElementById('zoom-label').textContent = `${zoomPercent}%`;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      for (let pageNum = 1; pageNum <= currentPdfDoc.numPages; pageNum++) {
+        const page = await currentPdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale: currentZoom * dpr });
+
+        const pageCanvas = document.createElement('canvas');
+        pageCanvas.className = 'bg-white shadow-lg rounded-md shrink-0';
+        pageCanvas.width = viewport.width;
+        pageCanvas.height = viewport.height;
+        pageCanvas.style.width = `${viewport.width / dpr}px`;
+        pageCanvas.style.height = `${viewport.height / dpr}px`;
+
+        const ctx = pageCanvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport }).promise;
+
+        container.appendChild(pageCanvas);
+      }
+    }
+
+    async function openPdfViewer(pdfPath, title) {
+      const modal = document.getElementById('pdf-modal');
+      const container = document.getElementById('modal-pages-container');
+      document.getElementById('modal-title').textContent = title;
+
+      baseZoom = getResponsiveInitialZoom();
+      currentZoom = baseZoom;
+
+      container.innerHTML = '<p class="text-slate-600 text-sm py-10"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Cargando visualización del tríptico...</p>';
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+
+      try {
+        currentPdfDoc = await pdfjsLib.getDocument(pdfPath).promise;
+        await renderModalPages();
+      } catch (error) {
+        container.innerHTML = `<p class="text-rose-600 text-sm py-10 text-center">No se pudo cargar el tríptico (${pdfPath}). Verifica que el archivo esté en la misma carpeta.</p>`;
+      }
+    }
+
+    function changeZoom(delta) {
+      const nextZoom = Math.min(2.6, Math.max(0.45, currentZoom + delta));
+      if (Math.abs(nextZoom - currentZoom) > 0.01) {
+        currentZoom = nextZoom;
+        renderModalPages();
+      }
+    }
+
+    function closePdfViewer() {
+      const modal = document.getElementById('pdf-modal');
+      document.getElementById('modal-pages-container').innerHTML = '';
+      currentPdfDoc = null;
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'pdf-modal') {
+        closePdfViewer();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('pdf-modal').classList.contains('hidden')) {
+        closePdfViewer();
+      }
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        renderCardPreview('POLICIA_CIBERNETICA.pdf', 'preview-1');
+        renderCardPreview('TRIPTICO_GENERO_CIBERNETICA.pdf', 'preview-2');
+        renderCardPreview('TRIPTICO_PREVENCION_DELITO.pdf', 'preview-3');
+      }, 200);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCardPreview('POLICIA_CIBERNETICA.pdf', 'preview-1');
+      renderCardPreview('TRIPTICO_GENERO_CIBERNETICA.pdf', 'preview-2');
+      renderCardPreview('TRIPTICO_PREVENCION_DELITO.pdf', 'preview-3');
+    });
+  </script>
+</body>
+</html>
